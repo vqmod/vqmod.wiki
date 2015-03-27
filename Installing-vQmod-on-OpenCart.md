@@ -53,18 +53,18 @@ Done!
   4. Edit your *index.php* file
   
   5. FIND:
+    
+    // Startup
+    require_once(DIR_SYSTEM . 'startup.php');
 
-// Startup
-require_once(DIR_SYSTEM . 'startup.php');
-
-// Application Classes
-require_once(DIR_SYSTEM . 'library/customer.php');
-require_once(DIR_SYSTEM . 'library/currency.php');
-require_once(DIR_SYSTEM . 'library/tax.php');
-require_once(DIR_SYSTEM . 'library/weight.php');
-require_once(DIR_SYSTEM . 'library/length.php');
-require_once(DIR_SYSTEM . 'library/cart.php');
-require_once(DIR_SYSTEM . 'library/affiliate.php');
+    // Application Classes
+    require_once(DIR_SYSTEM . 'library/customer.php');
+    require_once(DIR_SYSTEM . 'library/currency.php');
+    require_once(DIR_SYSTEM . 'library/tax.php');
+    require_once(DIR_SYSTEM . 'library/weight.php');
+    require_once(DIR_SYSTEM . 'library/length.php');
+    require_once(DIR_SYSTEM . 'library/cart.php');
+    require_once(DIR_SYSTEM . 'library/affiliate.php');
 	
 
   6. REPLACE WITH:
@@ -90,7 +90,7 @@ needs to be changed to use the `VQMod::modCheck` above in the same format. This 
   7. Edit your *admin/index.php* file
 
   8. FIND:
-
+    
 	// Startup
 	require_once(DIR_SYSTEM . 'startup.php');
 	
