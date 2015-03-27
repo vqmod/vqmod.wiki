@@ -53,7 +53,8 @@ Done!
   4. Edit your *index.php* file
   
   5. FIND:
-    
+
+ ```   
     // Startup
     require_once(DIR_SYSTEM . 'startup.php');
 
@@ -65,10 +66,12 @@ Done!
     require_once(DIR_SYSTEM . 'library/length.php');
     require_once(DIR_SYSTEM . 'library/cart.php');
     require_once(DIR_SYSTEM . 'library/affiliate.php');
+```
 	
 
   6. REPLACE WITH:
 
+ ```  
 	// vQmod
 	require_once('./vqmod/vqmod.php');
 	VQMod::bootup();
@@ -84,13 +87,15 @@ Done!
 	require_once(VQMod::modCheck(DIR_SYSTEM . 'library/length.php'));
 	require_once(VQMod::modCheck(DIR_SYSTEM . 'library/cart.php'));
 	require_once(VQMod::modCheck(DIR_SYSTEM . 'library/affiliate.php'));
+ ```  
 
 *Note the affiliate library file may not exist on older systems*. Basically any `require_once(DIR_SYSTEM . 'library/xxxxxxxx.php');`
 needs to be changed to use the `VQMod::modCheck` above in the same format. This also applies to any additional require_once files in the next step
   7. Edit your *admin/index.php* file
 
   8. FIND:
-    
+
+ ```   
 	// Startup
 	require_once(DIR_SYSTEM . 'startup.php');
 	
@@ -99,9 +104,11 @@ needs to be changed to use the `VQMod::modCheck` above in the same format. This 
 	require_once(DIR_SYSTEM . 'library/user.php'));
 	require_once(DIR_SYSTEM . 'library/weight.php');
 	require_once(DIR_SYSTEM . 'library/length.php');
+ ```  
 
   9. REPLACE WITH:
 
+ ```  
 	// vQmod
 	require_once('../vqmod/vqmod.php');
 	VQMod::bootup();
@@ -114,6 +121,7 @@ needs to be changed to use the `VQMod::modCheck` above in the same format. This 
 	require_once(VQMod::modCheck(DIR_SYSTEM . 'library/user.php'));
 	require_once(VQMod::modCheck(DIR_SYSTEM . 'library/weight.php'));
 	require_once(VQMod::modCheck(DIR_SYSTEM . 'library/length.php'));
+ ```  
 
   10. Load your store homepage and verify it works.
 
