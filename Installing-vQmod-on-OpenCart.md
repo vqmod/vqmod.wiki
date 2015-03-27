@@ -54,17 +54,19 @@ Done!
   
   5. FIND:
 
-	// Startup
-	require_once(DIR_SYSTEM . 'startup.php');
 	
-	// Application Classes
-	require_once(DIR_SYSTEM . 'library/customer.php');
-	require_once(DIR_SYSTEM . 'library/currency.php');
-	require_once(DIR_SYSTEM . 'library/tax.php');
-	require_once(DIR_SYSTEM . 'library/weight.php');
-	require_once(DIR_SYSTEM . 'library/length.php');
-	require_once(DIR_SYSTEM . 'library/cart.php');
-	require_once(DIR_SYSTEM . 'library/affiliate.php');
+	`// Startup`
+	`require_once(DIR_SYSTEM . 'startup.php');`
+	
+	`// Application Classes`
+	`require_once(DIR_SYSTEM . 'library/customer.php');`
+	`require_once(DIR_SYSTEM . 'library/currency.php');`
+	`require_once(DIR_SYSTEM . 'library/tax.php');`
+	`require_once(DIR_SYSTEM . 'library/weight.php');`
+	`require_once(DIR_SYSTEM . 'library/length.php');`
+	`require_once(DIR_SYSTEM . 'library/cart.php');`
+	`require_once(DIR_SYSTEM . 'library/affiliate.php');`
+	
 
   6. REPLACE WITH:
 
