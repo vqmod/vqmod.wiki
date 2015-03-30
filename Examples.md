@@ -7,13 +7,18 @@
   2. Add the minimum required xml structure
 
 *Input*
-
+```php
 	$var = 'ABC';
-
+```
 *Script*
 
+```xml
 	<?xml version="1.0" encoding="UTF-8"?>
-	<modification>
+	<modification
+                xmlns="https://github.com/vqmod/vqmod"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="https://github.com/vqmod/vqmod https://raw.githubusercontent.com/vqmod/vqmod/master/vqmod.xsd">
+                >
 		<id>Replace ABC with 123</id>
 		<version>1.0</version>
 		<vqmver>2.X</vqmver>
@@ -29,11 +34,12 @@
 			</operation>
 		</file>
 	</modification>
+```
 
 *Output*
-
+```php
 	$var = '123';
-
+```
 ##"Before" Example
 
   1. Create a new text file and call it "before-demo.xml"
@@ -41,13 +47,18 @@
   2. Add the minimum required xml structure
 
 *Input*
-
+```php
 	$var = 'ABC';
-
+```
 *Script*
 
+```xml
 	<?xml version="1.0" encoding="UTF-8"?>
-	<modification>
+	<modification
+                xmlns="https://github.com/vqmod/vqmod"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="https://github.com/vqmod/vqmod https://raw.githubusercontent.com/vqmod/vqmod/master/vqmod.xsd">
+                >
 		<id>Before ABC, add 123</id>
 		<version>1.0</version>
 		<vqmver>2.X</vqmver>
@@ -63,12 +74,13 @@
 			</operation>
 		</file>
 	</modification>
+```
 
 *Output*
-
+```php
 	$var = '123';
 	$var = 'ABC';
-
+```
 
 
 "After" Example
@@ -77,13 +89,18 @@
 2. Add the minimum required xml structure
 
 *Input*
-
+```php
 	$var = 'ABC';
-
+```
 *Script*
 
+```xml
 	<?xml version="1.0" encoding="UTF-8"?>
-	<modification>
+	<modification
+                xmlns="https://github.com/vqmod/vqmod"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="https://github.com/vqmod/vqmod https://raw.githubusercontent.com/vqmod/vqmod/master/vqmod.xsd">
+                >
 		<id>After ABC, add 123</id>
 		<version>1.0</version>
 		<vqmver>2.X</vqmver>
@@ -99,12 +116,13 @@
 			</operation>
 		</file>
 	</modification>
+```
 
 *Output*
-
+```php
 	$var = 'ABC';
 	$var = '123';
-
+```
 
 
 <`ignoreif`> tag Example (2.3.0+)
@@ -113,15 +131,20 @@
   2. Add the minimum required xml structure
 
 *Input*
-
+```php
 	$var = 'ABC';
 	$var2 = 'XYZ';
-
+```
 
 *Script*
 
+```xml
 	<?xml version="1.0" encoding="UTF-8"?>
-	<modification>
+	<modification
+                xmlns="https://github.com/vqmod/vqmod"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="https://github.com/vqmod/vqmod https://raw.githubusercontent.com/vqmod/vqmod/master/vqmod.xsd">
+                >
 		<id>After ABC, add 123 only if XYZ not in file</id>
 		<version>1.0</version>
 		<vqmver>2.X</vqmver>
@@ -140,13 +163,13 @@
 			</operation>
 		</file>
 	</modification>
-
+```
 
 *Output*
-
+```php
 	$var = 'ABC';
 	$var2 = 'XYZ';
-
+```
 
 ##Multiple files and a base path example (2.3.0+)
 
@@ -159,14 +182,19 @@ Sometimes you require adding the same modification to a number of files at once.
   2. Add the minimum required xml structure
 
 *Input (all files)*
-
+```php
 	$var = 'ABC';
-
+```
 
 *Script*
 
+```xml
 	<?xml version="1.0" encoding="UTF-8"?>
-	<modification>
+	<modification
+                xmlns="https://github.com/vqmod/vqmod"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="https://github.com/vqmod/vqmod https://raw.githubusercontent.com/vqmod/vqmod/master/vqmod.xsd">
+                >
 		<id>Replace ABC with 123</id>
 		<version>1.0</version>
 		<vqmver>2.X</vqmver>
@@ -182,11 +210,12 @@ Sometimes you require adding the same modification to a number of files at once.
 			</operation>
 		</file>
 	</modification>
+```
 
 *Output (all files)*
-
+```php
 	$var = '123';
-
+```
 ##'Multi-line Replace' Example
 
 vQmod is limited to a single-line search, but you can use the "offset" attribute to _blindly_ blanket additional lines of code in the replace.
@@ -199,6 +228,7 @@ vQmod is limited to a single-line search, but you can use the "offset" attribute
 
 *Input*
 
+```php
 	public function index() {
 		$a = rand();
 		$b = rand();
@@ -207,12 +237,17 @@ vQmod is limited to a single-line search, but you can use the "offset" attribute
 			return false;
 		}
 	}
-
+```
 
 *Script*
 
+```xml
 	<?xml version="1.0" encoding="UTF-8"?>
-	<modification>
+	<modification
+                xmlns="https://github.com/vqmod/vqmod"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="https://github.com/vqmod/vqmod https://raw.githubusercontent.com/vqmod/vqmod/master/vqmod.xsd">
+                >
 		<id>Replace many lines with one</id>
 		<version>1.0</version>
 		<vqmver>2.X</vqmver>
@@ -232,15 +267,17 @@ vQmod is limited to a single-line search, but you can use the "offset" attribute
 			</operation>
 		</file>
 	</modification>
+```
 
 *Output*
 
+```php
 	public function index($arr = array()) {
 		foreach ($arr as $a) {
 			echo $a;
 	    	}
 	}
-	
+```	
 	
 	
 	
