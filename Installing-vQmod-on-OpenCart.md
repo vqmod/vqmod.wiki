@@ -1,8 +1,8 @@
 #How to install vQmod on OpenCart
 
 
-##New Install Video Tutorial (OpenCart)
-[Youtube Install Video](https://www.youtube.com/watch?v=ezS1jWoMmjc)
+##New Install Video Tutorial (OpenCart) - click image below to watch
+[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/ezS1jWoMmjc/0.jpg)](http://www.youtube.com/watch?v=ezS1jWoMmjc)
 
 ##Installing on OpenCart
 
