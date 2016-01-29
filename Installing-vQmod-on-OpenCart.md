@@ -6,7 +6,9 @@
 
 ##Installing on OpenCart
 
-vQmod works with OpenCart 1.4.x, 1.5.x, and OpenCart 2.0.x
+vQmod works with OpenCart 1.4.x, 1.5.x, and OpenCart 2.x
+
+**YES VQMOD CAN CO-EXIST WITH OCMOD. VQMOD WILL ALWAYS BE PREFERRED!**
 
 ###How to install using Autoinstaller
 
@@ -51,8 +53,31 @@ Done!
       * If you get errors about permissions, then try 777.
   
   4. Edit your *index.php* file
-  
+
+  **(2.x)**
   5. FIND:
+
+
+ ```   
+    // Startup
+    require_once(DIR_SYSTEM . 'startup.php');
+```
+	
+
+  6. REPLACE WITH:
+
+ ```  
+	// vQmod
+	require_once('./vqmod/vqmod.php');
+	VQMod::bootup();
+	
+	// VQMODDED Startup
+	require_once(VQMod::modCheck(DIR_SYSTEM . 'startup.php'));
+ ```  
+
+  **(1.5.x)**
+  5. FIND:
+
 
  ```   
     // Startup
@@ -93,6 +118,26 @@ Done!
 needs to be changed to use the `VQMod::modCheck` above in the same format. This also applies to any additional require_once files in the next step
   7. Edit your *admin/index.php* file
 
+  **(2.x)**
+  8. FIND:
+
+ ```   
+	// Startup
+	require_once(DIR_SYSTEM . 'startup.php');
+ ```  
+
+  9. REPLACE WITH:
+
+ ```  
+	// vQmod
+	require_once('../vqmod/vqmod.php');
+	VQMod::bootup();
+	
+	// VQMODDED Startup
+	require_once(VQMod::modCheck(DIR_SYSTEM . 'startup.php'));
+ ```  
+
+  **(1.5.x)**
   8. FIND:
 
  ```   
