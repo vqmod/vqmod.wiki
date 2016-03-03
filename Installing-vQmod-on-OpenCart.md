@@ -12,7 +12,7 @@ vQmod works with OpenCart 1.4.x, 1.5.x, and OpenCart 2.x
 
 ###How to install using Autoinstaller
 
-  1 Download the latest version that has "opencart" in the title from the download area. 
+  1 Download the latest version that has "opencart" in the title from the [releases page](https://github.com/vqmod/vqmod/releases). 
 
   2. Using FTP, upload the "vqmod" folder from the zip to the root of your opencart store.
 
