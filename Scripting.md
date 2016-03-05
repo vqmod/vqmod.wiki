@@ -104,8 +104,8 @@ vQmod supports a number of parameters:
   * This is the first required step of the operation.
   * <font color="#ff0000"><b>Can only search single lines</b></font>, both fully and partially. But _offset_ and _index_ attributes will assist.
   * Automatically trims whitespace and linebreaks
-  * One per _operation_ tag
-  * Recommended to use CDATA tags to wrap code.
+  * One `<search>` tag per `<operation>` tag
+  * Use CDATA tags to wrap code.
   * Required attribute "position" set to before|after|replace|top|bottom|~~all~~|ibefore|iafter.
       * _replace_ will replace the data in the _search_ tag with the data in the _add_ tag. (default)
       * _before_ will insert the _add_ data before the _search_ data
@@ -135,13 +135,38 @@ vQmod supports a number of parameters:
 
 *modification / file / operation / add*
   * This is the second required step of the operation.
-  * Can be multiple lines
-  * One per operation.
+  * Can be _multiple_ lines
+  * One `<add>` tag per `<operation>` tag.
   * Location of added data depends on the position attribute of the _search_ command.
   * Use CDATA tags to wrap code.
+  * ***NEW IN 2.6.0***: `<add>` tag now supports all the search attributes.
+  * ***Attributes in the `<add>` tag will override attributes in the `<search>` tag.*** 
+  * Optional attribute "position" set to before|after|replace|top|bottom|ibefore|iafter.
+      * _replace_ will replace the data in the _search_ tag with the data in the _add_ tag. (default)
+      * _before_ will insert the _add_ data before the _search_ data
+      * _after_ will insert the _add_ data after the _search_ data
+      * _top_ will insert the _add_ data at the top of the file. The _search_ data is ignored.
+      * _bottom_ will insert the _add_ data at the bottom of the file. The _search_ data is ignored.
+      * _ibefore_ will insert the code before the search inline instead of the line before
+      * _iafter_ will insert the code afterthe search inline instead of the line before
+  *  Optional attribute "offset" to work with the position
+      * if the search position is before and offset 3 it will put the _add_ data before the line, 3 lines above the searched line
+      * if the search position is after and offset 3 it will put the _add_ data after the line, 3 lines below the searched line
+      * if the search position is replace and offset 3 it will remove the code from the search line and the next 3 lines and replace it with the _add_ data
+      * if the search position is top and offset 3 it will put the code before the line, 3 lines below the top of the file
+      * if the search position is bottom and offset 3 it will put the code after the line, 3 lines above the bottom of the file
+  * Optional attribute "index" for specifying which instances of a search tag should be acted on
+      * If the search string is "echo" and there are 5 echos in the file, but only want to replace the 1st and 3rd, use index="1,3"
+      * Comma delimited for multiple instances starting with "1"
+      * Leave out or set to FALSE to replace all instances. (default)
+  * Optional attribute "regex" for specifying whether or not to search a regex pattern.
+      * If true, the _search_ data should be a valid regex pattern
+      * Leave out or set to FALSE to use normal string search (default)
+      * Does not apply to `ibefore` and `iafter`
   * Optional attribute "trim" set to true|false
       * true will trim away whitespace and linebreaks.
-      * leave out or set to false to not trim. (default is false)
+      * leave out or set to true to trim. (default is true)
+
 
 *`<![CDATA[  ]]>`*
   * These are called CDATA tags and they are used by xml to specify that the data between should not be evaluated. It's recommended you always use these for data between the <search> and <add> operation tags
