@@ -73,12 +73,12 @@ vQmod supports a number of parameters:
 
 *modification / file*
   * This is the name of the file to modify
-  * Requires attribute "name" as relative filename to the location of the main index.php file (e.g. catalog/controller/product/product.php). Can be delimited with commas to apply to multiple files at once (2.3.0 +) Name attribute supports a wildcard ***** character for dynamic path building. Each wildcard is limited to a single directory level.
-{{{
+  * Requires attribute "name" as relative filename to the location of the main index.php file (e.g. catalog/controller/product/product.php). Can be delimited with commas to apply to multiple files at once (2.3.0 +) Name attribute supports a wildcard (*) character for dynamic path building. Each wildcard is limited to a single directory level.
+```
      - catalog/view/theme/*/template/product/product.tpl
      - catalog/view/theme/*/*/product/product.tpl
      - etc
-}}}
+```
   * There can be multiple file tags in a single xml file. Each file can have its own set of operations
   * Optional attribute "path" can be used to prefix file name's to avoid repetition. This is simply prepended to the file names and _no_ validation is attempted (2.3.0 +)
   * Optional attribute "error" set to log|skip|abort
