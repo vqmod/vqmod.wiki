@@ -16,6 +16,7 @@ Check the following:
   * If you recently upgraded vQmod, you may need to re-run the vQmod installer again as sometimes it will update it's own code in the index.php.
   * Does the vqmod/vqcache folder have any files in it? If not then be sure you installed vQmod and check the vqcache folder permissions are 755 or 775 or 777. Try each one until it works.
   * Check the vqmod/logs folder for any files and see where the script errors are, then track down the author of the individual script and ask them for assistance.
+  * To force a refresh of all vqmod files, simply delete the file `/vqmod/mods.cache`.
 
 
 *I see an error on my site referring to ".../vqmod/vqcache/xxx.php"*
