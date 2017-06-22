@@ -5,7 +5,7 @@
   </tr>
 </table>
 
-##[Download Now](https://github.com/vqmod/vqmod/releases)
+## [Download Now](https://github.com/vqmod/vqmod/releases)
 
 <h4><u><strong>Looking for Install/Upgrade help? Click the Install link on the sidebar to the right.</strong></u></h3>
 
