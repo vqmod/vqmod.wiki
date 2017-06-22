@@ -2,9 +2,17 @@
 
 ## HISTORY
 
-### v2.6.0 - 2016-Jan-17 - Jay_at_jaygilford.com
- * Fixed .htaccess security method to fix forbidden while trying to run the installer on some servers
+### v2.6.2 - 2017-Jun-22 - Qphoria_at_gmail.com
+ * Added support for OpenCart 3.0.0 twig template system in vqmod_opencart.xml file (opencart version only)
+ * Changed IgnoreIf back to VQSearchNode to allow ignoreif on multiple lines
 
+### v2.6.1 - 2016-Mar-5 - Qphoria_at_gmail.com
+ * Removed realpath changes as it broke windows file matching
+
+### v2.6.0 - 2016-Mar-4 - Qphoria_at_gmail.com
+ * Added attribute tag support in the "add" tag to better support ocmod format
+ * Added realpath changes to improve file matching support
+ * Changed IgnoreIf to VQNode
 
 ### v2.5.1 - 2014-OCT-1 - Jay_at_jaygilford.com
  * Fixed .htaccess security method to fix forbidden while trying to run the installer on some servers
