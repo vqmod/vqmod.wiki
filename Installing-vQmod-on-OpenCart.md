@@ -6,7 +6,7 @@
 
 ##Installing on OpenCart
 
-vQmod works with OpenCart 1.4.x, 1.5.x, and OpenCart 2.x
+vQmod works with OpenCart 1.4.x, 1.5.x, 2.x, and 3.0
 
 **YES VQMOD CAN CO-EXIST WITH OCMOD. VQMOD WILL ALWAYS BE PREFERRED!**
 
