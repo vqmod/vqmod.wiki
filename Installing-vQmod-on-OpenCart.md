@@ -54,7 +54,7 @@ Done!
   
   4. Edit your *index.php* file
 
-  **(2.x)**
+  **(2.x/3.x)**
   5. FIND:
 
 
